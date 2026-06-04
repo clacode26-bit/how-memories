@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Galeria — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+    <div>
+      <div class="hm-page-title">Galeria de memórias</div>
+      <div class="hm-page-sub">Cada foto, uma história nossa</div>
+    </div>
+    <button class="btn btn-primary" onclick="document.getElementById('modal-foto').classList.add('open')">
+      <i class="ti ti-upload"></i> Adicionar foto
+    </button>
+  </div>
+
+  {% if fotos %}
+    <div class="photo-grid">
+      {% for foto in fotos %}
+      <div class="photo-item">
+        <img src="{{ url_for('static', filename='uploads/' + foto.filename) }}"
+             alt="{{ foto.legenda or 'Foto' }}" loading="lazy">
+        {% if foto.legenda %}
+        <div class="photo-overlay"><span class="photo-legenda">{{ foto.legenda }}</span></div>
+        {% endif %}
+        <button onclick="confirmarDelete('/fotos/{{ foto.id }}/deletar','Apagar esta foto?')"
+          style="position:absolute;top:6px;right:6px;background:#0a0408cc;border:1px solid #6a0010;
+                 color:#e07080;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:.75rem;">
+          <i class="ti ti-trash"></i>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <i class="ti ti-polaroid"></i>
+      <p>Nenhuma foto ainda. Adicione a primeira memória! 📸</p>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Modal upload foto -->
+<div class="modal-overlay" id="modal-foto" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="modal-title"><i class="ti ti-upload"></i> Adicionar foto</div>
+    <form id="form-foto" enctype="multipart/form-data">
+      <div class="form-group">
+        <label class="form-label">Foto (jpg, png, gif, webp — máx 10MB)</label>
+        <input type="file" class="form-input" id="foto-file" accept="image/*" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Legenda (opcional)</label>
+        <input type="text" class="form-input" id="foto-legenda" placeholder="Uma frase sobre essa foto...">
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-foto').classList.remove('open')">Cancelar</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="uploadFoto()">
+          <i class="ti ti-upload"></i> Enviar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function uploadFoto() {
+  const fileInput = document.getElementById('foto-file');
+  const legenda   = document.getElementById('foto-legenda').value.trim();
+  if (!fileInput.files[0]) { mostrarToast('Selecione uma foto.'); return; }
+  const body = new FormData();
+  body.append('foto', fileInput.files[0]);
+  body.append('legenda', legenda);
+  const btn = event.target;
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  const resp = await fetch('/fotos/upload', { method: 'POST', body });
+  if (resp.ok) { mostrarToast('Foto adicionada! 📸'); setTimeout(()=>location.reload(), 1200); }
+  else { mostrarToast('Erro ao enviar. Verifique o tamanho.'); btn.disabled = false; btn.innerHTML = '<i class="ti ti-upload"></i> Enviar'; }
+}
+</script>
+{% endblock %}

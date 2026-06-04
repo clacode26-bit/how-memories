@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Músicas — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div class="hm-page-title">Nossas músicas</div>
+  <div class="hm-page-sub">Clique para abrir no Spotify</div>
+  {% if musicas %}
+    {% for m in musicas %}
+    <a class="music-item" href="{{ m.spotify_url or '#' }}" target="_blank" rel="noopener">
+      <div class="music-icon"><i class="ti ti-brand-spotify"></i></div>
+      <div>
+        <div class="music-title">{{ m.titulo }}</div>
+        <div class="music-artist">{{ m.artista }}</div>
+      </div>
+      <i class="ti ti-external-link music-ext"></i>
+    </a>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><i class="ti ti-music"></i><p>Em breve! 🎵</p></div>
+  {% endif %}
+</div>
+{% endblock %}

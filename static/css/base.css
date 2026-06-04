@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════
+   base.css — variáveis, reset, tipografia
+   ═══════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+:root {
+  /* ── fundos ── */
+  --bg-root:    #0a0a0a;
+  --bg-surface: #120808;
+  --bg-card:    #160a0a;
+  --bg-header:  #0f0808;
+
+  /* ── bordas ── */
+  --border:       #200a0a;
+  --border-hover: #c0001a;
+  --border-accent:#6a0010;
+
+  /* ── rosa claro — cor principal de texto ── */
+  --pink-bright: #ffd0d8;   /* títulos, textos principais */
+  --pink-mid:    #e0a0b0;   /* textos secundários */
+  --pink-soft:   #c07888;   /* legendas, metadados */
+  --pink-dim:    #b06070;   /* abas inativas */
+  --pink-faint:  #7a3040;   /* textos muito sutis */
+
+  /* ── vermelho ── */
+  --red-dark:   #4a0010;
+  --red-mid:    #6a0010;
+  --red-accent: #c0001a;
+
+  /* ── spotify ── */
+  --spotify:    #1db954;
+
+  /* ── tipografia ── */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono:  'DM Mono', monospace;
+
+  --radius:    10px;
+  --radius-sm: 6px;
+  --transition: 0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg-root);
+  color: var(--pink-bright);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--pink-bright); text-decoration: none; }
+a:hover { color: #fff0f4; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-root); }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 2px; }
+
+/* tipografia */
+h1, h2, h3 { font-weight: 400; letter-spacing: 0.03em; color: var(--pink-bright); }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
+p  { line-height: 1.8; }
+
+/* utilitários */
+.text-muted { color: var(--pink-soft);  font-size: 0.85rem; }
+.text-dim   { color: var(--pink-faint); }
+.italic     { font-style: italic; }
+.mono       { font-family: var(--font-mono); }

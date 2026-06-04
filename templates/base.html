@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}How Memories{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="hm-header">
+  <div class="hm-header-inner">
+    <div class="hm-logo">
+      <div class="hm-logo-icon">
+        <i class="ti ti-moon-stars" style="font-size:17px;color:#ffa0b0"></i>
+      </div>
+      <div>
+        <div class="hm-logo-text">How Memories</div>
+        <div class="hm-logo-sub">só pra você, Julia ✦</div>
+      </div>
+    </div>
+    <nav class="hm-nav">
+      <a href="{{ url_for('main.index') }}"     class="hm-nav-link"><i class="ti ti-home"></i> Início</a>
+      <a href="{{ url_for('main.historias') }}" class="hm-nav-link"><i class="ti ti-notebook"></i> Histórias</a>
+      <a href="{{ url_for('main.desabafos') }}" class="hm-nav-link"><i class="ti ti-feather"></i> Desabafos</a>
+      <a href="{{ url_for('main.frases') }}"    class="hm-nav-link"><i class="ti ti-quote"></i> Frases</a>
+      <a href="{{ url_for('main.piadas') }}"    class="hm-nav-link"><i class="ti ti-mood-smile"></i> Piadas</a>
+      <a href="{{ url_for('main.cantadas') }}"  class="hm-nav-link"><i class="ti ti-sparkles"></i> Cantadas</a>
+      <a href="{{ url_for('main.musicas') }}"   class="hm-nav-link"><i class="ti ti-music"></i> Músicas</a>
+      <a href="{{ url_for('main.galeria') }}"   class="hm-nav-link"><i class="ti ti-polaroid"></i> Galeria</a>
+      <a href="{{ url_for('main.lista') }}"     class="hm-nav-link"><i class="ti ti-list"></i> Lista</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hm-wrapper">
+  {% block content %}{% endblock %}
+</div>
+
+<!-- Modal notificação global -->
+<div class="modal-overlay" id="modal-notif" onclick="if(event.target===this)fecharModalNotif()">
+  <div class="modal-box">
+    <div class="modal-title"><i class="ti ti-send"></i> Mandar mensagem</div>
+    <div class="form-group">
+      <label class="form-label">Sua mensagem (opcional)</label>
+      <textarea class="form-textarea" id="notif-msg-input"
+        placeholder="Escreva algo, ou deixe em branco para só mandar um sinal..."
+        style="min-height:100px"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" onclick="fecharModalNotif()">Cancelar</button>
+      <button class="btn btn-primary btn-sm" onclick="enviarComMensagem()">
+        <i class="ti ti-send"></i> Enviar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/tabs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

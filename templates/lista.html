@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Lista de desejos — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+    <div>
+      <div class="hm-page-title">Lista de desejos</div>
+      <div class="hm-page-sub">Filmes, séries e livros que você quer</div>
+    </div>
+    <button class="btn btn-primary" onclick="document.getElementById('modal-lista').classList.add('open')">
+      <i class="ti ti-plus"></i> Adicionar
+    </button>
+  </div>
+
+  {% for secao, items, label, icone in [('filme', filmes, 'Filmes', 'ti-movie'), ('serie', series, 'Séries', 'ti-device-tv'), ('livro', livros, 'Livros', 'ti-book')] %}
+  <div style="margin-bottom:24px;">
+    <div class="section-label" style="margin-bottom:10px;">
+      <i class="ti {{ icone }}"></i> {{ label }}
+    </div>
+    {% if items %}
+      {% for item in items %}
+      <div class="lista-item {% if item.concluido %}concluido{% endif %}" data-lista-id="{{ item.id }}">
+        <span class="lista-tipo-badge badge-{{ secao }}">{{ secao }}</span>
+        <div style="flex:1;">
+          <div class="lista-titulo">{{ item.titulo }}</div>
+          {% if item.nota %}<div class="lista-nota">{{ item.nota }}</div>{% endif %}
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="toggleConcluido({{ item.id }})"
+          title="{{ 'Desmarcar' if item.concluido else 'Marcar como concluído' }}">
+          <i class="ti ti-{{ 'x' if item.concluido else 'check' }}"></i>
+        </button>
+        <button class="btn btn-danger btn-sm"
+          onclick="confirmarDelete('/lista/{{ item.id }}/deletar','Remover da lista?')">
+          <i class="ti ti-trash"></i>
+        </button>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="font-size:.85rem;color:var(--pink-soft);font-style:italic;padding:6px 0;">Nenhum {{ label.lower()[:-1] }} na lista.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<div class="modal-overlay" id="modal-lista" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="modal-title"><i class="ti ti-list-check"></i> Adicionar à lista</div>
+    <div class="form-group">
+      <label class="form-label">Tipo</label>
+      <select class="form-select" id="lista-tipo">
+        <option value="filme">🎬 Filme</option>
+        <option value="serie">📺 Série</option>
+        <option value="livro">📖 Livro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Título</label>
+      <input type="text" class="form-input" id="lista-titulo" placeholder="Nome do filme, série ou livro...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Observação (opcional)</label>
+      <input type="text" class="form-input" id="lista-nota" placeholder="Ex: recomendado por alguém...">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-lista').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary btn-sm" onclick="salvarLista()"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function salvarLista() {
+  const tipo   = document.getElementById('lista-tipo').value;
+  const titulo = document.getElementById('lista-titulo').value.trim();
+  const nota   = document.getElementById('lista-nota').value.trim();
+  if (!titulo) { mostrarToast('Informe o título.'); return; }
+  const body = new FormData();
+  body.append('tipo', tipo); body.append('titulo', titulo); body.append('nota', nota);
+  const resp = await fetch('/lista/adicionar', { method: 'POST', body });
+  if (resp.ok) { mostrarToast('Adicionado! 💜'); setTimeout(()=>location.reload(),1000); }
+}
+</script>
+{% endblock %}

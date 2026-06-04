@@ -1,0 +1,44 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Galeria — Admin{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:20px;color:var(--pink-bright);font-weight:300;">Galeria de fotos</h2>
+
+<div class="admin-card">
+  <div class="admin-card-title"><i class="ti ti-upload"></i> Enviar foto</div>
+  <form method="POST" action="{{ url_for('admin.upload_foto') }}" enctype="multipart/form-data">
+    <div class="form-group">
+      <label class="form-label">Arquivo (jpg, png, gif, webp — máx 10MB)</label>
+      <input type="file" name="foto" class="form-input" accept="image/*" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Legenda (opcional)</label>
+      <input type="text" name="legenda" class="form-input" placeholder="Uma frase sobre essa foto...">
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="ti ti-upload"></i> Enviar</button>
+  </form>
+</div>
+
+{% if fotos %}
+<div class="admin-card" style="margin-top:16px;">
+  <div class="admin-card-title"><i class="ti ti-photo"></i> Fotos ({{ fotos|length }})</div>
+  <div class="photo-grid">
+    {% for foto in fotos %}
+    <div class="photo-item" style="position:relative;">
+      <img src="{{ url_for('static', filename='uploads/' + foto.filename) }}"
+           alt="{{ foto.legenda or '' }}" loading="lazy">
+      {% if foto.legenda %}
+      <div class="photo-overlay"><span class="photo-legenda">{{ foto.legenda }}</span></div>
+      {% endif %}
+      <form method="POST" action="{{ url_for('admin.deletar_foto', fid=foto.id) }}"
+            onsubmit="return confirm('Apagar esta foto?')"
+            style="position:absolute;top:6px;right:6px;">
+        <button type="submit" class="btn btn-danger btn-sm" style="padding:4px 8px;">
+          <i class="ti ti-trash"></i>
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

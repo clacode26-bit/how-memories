@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-box">
+    <div style="text-align:center;margin-bottom:20px;color:var(--red-accent);font-size:2rem;">
+      <i class="ti ti-shield-lock"></i>
+    </div>
+    <div class="login-title">Admin</div>
+    <div class="login-sub">How Memories · Painel de controle</div>
+    {% if erro %}<div class="flash error">{{ erro }}</div>{% endif %}
+    <form method="POST">
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" name="senha" class="form-input" placeholder="••••••••" autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px;">
+        <i class="ti ti-login"></i> Entrar
+      </button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

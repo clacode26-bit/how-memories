@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+
+  <!-- Boas-vindas -->
+  <div style="text-align:center;padding:32px 0 26px;">
+    <div style="font-size:2.6rem;color:var(--red-mid);margin-bottom:14px;">
+      <i class="ti ti-moon-stars"></i>
+    </div>
+    <h1 style="font-weight:300;letter-spacing:0.08em;margin-bottom:8px;">
+      Bem-vinda ao seu cantinho 🖤
+    </h1>
+    <p style="font-style:italic;font-size:0.97rem;color:var(--pink-mid);">
+      Aqui você pode escrever, sentir, sorrir e guardar tudo que importa.
+    </p>
+    <div style="margin-top:24px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-notify" id="btn-notify" onclick="enviarNotificacao()">
+        <i class="ti ti-bell"></i> tô pensando em você
+      </button>
+      <button class="btn-notify" onclick="abrirModalNotif()" style="font-size:0.84rem;padding:11px 20px;">
+        <i class="ti ti-message"></i> mandar mensagem
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Frases (2 aleatórias) -->
+  {% if frases %}
+  <div style="margin-bottom:26px;">
+    <div class="section-header">
+      <span class="section-label"><i class="ti ti-quote"></i> Frases minhas</span>
+      <a href="{{ url_for('main.frases') }}" class="btn btn-ghost btn-sm">ver todas</a>
+    </div>
+    {% for f in frases %}
+    <div class="quote-card">
+      <div class="quote-text">{{ f.texto }}</div>
+      <div class="quote-meta">— eu, pra você 🖤</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Piadas (2 aleatórias) -->
+  {% if piadas %}
+  <div style="margin-bottom:26px;">
+    <div class="section-header">
+      <span class="section-label"><i class="ti ti-mood-smile"></i> Piadas</span>
+      <a href="{{ url_for('main.piadas') }}" class="btn btn-ghost btn-sm">ver todas</a>
+    </div>
+    {% for p in piadas %}
+    <div class="quote-card pink">
+      <div class="quote-text">{{ p.pergunta }}</div>
+      <div class="piada-resp">{{ p.resposta }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Cantadas (2 aleatórias) -->
+  {% if cantadas %}
+  <div style="margin-bottom:26px;">
+    <div class="section-header">
+      <span class="section-label"><i class="ti ti-sparkles"></i> Cantadas</span>
+      <a href="{{ url_for('main.cantadas') }}" class="btn btn-ghost btn-sm">ver todas</a>
+    </div>
+    {% for c in cantadas %}
+    <div class="quote-card">
+      <div class="quote-text">{{ c.texto }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Músicas (2 aleatórias) -->
+  {% if musicas %}
+  <div style="margin-bottom:26px;">
+    <div class="section-header">
+      <span class="section-label"><i class="ti ti-music"></i> Músicas</span>
+      <a href="{{ url_for('main.musicas') }}" class="btn btn-ghost btn-sm">ver todas</a>
+    </div>
+    {% for m in musicas %}
+    <a class="music-item" href="{{ m.spotify_url or '#' }}" target="_blank" rel="noopener">
+      <div class="music-icon"><i class="ti ti-brand-spotify"></i></div>
+      <div>
+        <div class="music-title">{{ m.titulo }}</div>
+        <div class="music-artist">{{ m.artista }}</div>
+      </div>
+      <i class="ti ti-external-link music-ext"></i>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Histórias (2 aleatórias) -->
+  {% if historias %}
+  <div style="margin-bottom:26px;">
+    <div class="section-header">
+      <span class="section-label"><i class="ti ti-notebook"></i> Histórias</span>
+      <a href="{{ url_for('main.historias') }}" class="btn btn-ghost btn-sm">ver todas</a>
+    </div>
+    {% for h in historias %}
+    <div class="story-card">
+      <div class="story-title">{{ h.titulo }}</div>
+      <div class="story-preview">{{ h.conteudo }}</div>
+      <div class="story-meta">{{ h.criado_em.strftime('%d/%m/%Y') }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Atalhos -->
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-top:16px;">
+    <a href="{{ url_for('main.historias') }}" class="mini-card">
+      <i class="ti ti-notebook"></i>
+      <div class="mc-title">Histórias</div>
+      <div class="mc-sub">escreva à vontade</div>
+    </a>
+    <a href="{{ url_for('main.desabafos') }}" class="mini-card">
+      <i class="ti ti-feather"></i>
+      <div class="mc-title">Desabafos</div>
+      <div class="mc-sub">só seu, sempre</div>
+    </a>
+    <a href="{{ url_for('main.lista') }}" class="mini-card">
+      <i class="ti ti-list-check"></i>
+      <div class="mc-title">Lista de desejos</div>
+      <div class="mc-sub">filmes, séries, livros</div>
+    </a>
+    <a href="{{ url_for('main.galeria') }}" class="mini-card">
+      <i class="ti ti-polaroid"></i>
+      <div class="mc-title">Galeria</div>
+      <div class="mc-sub">nossas memórias</div>
+    </a>
+  </div>
+
+</div>
+{% endblock %}

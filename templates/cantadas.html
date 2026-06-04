@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Cantadas — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div class="hm-page-title">Cantadas</div>
+  <div class="hm-page-sub">Só as melhores, exclusivas pra você</div>
+  {% if cantadas %}
+    {% for c in cantadas %}
+    <div class="quote-card">
+      <div class="quote-text">{{ c.texto }}</div>
+      <div class="quote-meta">{{ c.criado_em.strftime('%d/%m/%Y') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><i class="ti ti-sparkles"></i><p>Já tenho algumas na manga. 😏</p></div>
+  {% endif %}
+</div>
+{% endblock %}

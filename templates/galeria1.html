@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Galeria — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div class="hm-page-title">Galeria de memórias</div>
+  <div class="hm-page-sub">Cada foto, uma história nossa</div>
+  {% if fotos %}
+    <div class="photo-grid">
+      {% for foto in fotos %}
+      <div class="photo-item">
+        <img src="{{ url_for('static', filename='uploads/' + foto.filename) }}" alt="{{ foto.legenda or '' }}" loading="lazy">
+        {% if foto.legenda %}
+        <div class="photo-overlay"><span class="photo-legenda">{{ foto.legenda }}</span></div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><i class="ti ti-polaroid"></i><p>Em breve esse espaço vai estar cheio de lembranças. 📸</p></div>
+  {% endif %}
+</div>
+{% endblock %}

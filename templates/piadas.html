@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Piadas — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div class="hm-page-title">Piadas</div>
+  <div class="hm-page-sub">Pra te fazer sorrir mesmo nos dias ruins</div>
+  {% if piadas %}
+    {% for p in piadas %}
+    <div class="quote-card pink">
+      <div class="quote-text">{{ p.pergunta }}</div>
+      <div class="piada-resp">{{ p.resposta }}</div>
+      <div class="quote-meta">{{ p.criado_em.strftime('%d/%m/%Y') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><i class="ti ti-mood-smile"></i><p>Em breve vou te fazer rir! 😄</p></div>
+  {% endif %}
+</div>
+{% endblock %}

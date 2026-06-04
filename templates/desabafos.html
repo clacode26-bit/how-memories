@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Desabafos — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+    <div>
+      <div class="hm-page-title">Desabafos</div>
+      <div class="hm-page-sub">Aqui é só seu — pode falar tudo</div>
+    </div>
+    <button class="btn btn-primary" onclick="abrirDesabafo()">
+      <i class="ti ti-plus"></i> Novo
+    </button>
+  </div>
+
+  {% if desabafos %}
+    {% for d in desabafos %}
+    <div class="story-card">
+      <div style="display:flex;justify-content:space-between;gap:12px;">
+        <div class="story-title">{{ d.titulo or '—' }}</div>
+        <button class="btn btn-danger btn-sm"
+          onclick="confirmarDelete('/desabafos/{{ d.id }}/deletar','Apagar este desabafo?')">
+          <i class="ti ti-trash"></i>
+        </button>
+      </div>
+      <div class="story-preview" style="-webkit-line-clamp:unset;overflow:visible;white-space:pre-wrap;">{{ d.conteudo }}</div>
+      <div class="story-meta"><i class="ti ti-lock" style="font-size:.7rem;margin-right:4px;"></i>{{ d.criado_em.strftime('%d/%m/%Y às %H:%M') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <i class="ti ti-feather"></i>
+      <p>Nenhum desabafo ainda. Pode falar, estou aqui. 🖤</p>
+    </div>
+  {% endif %}
+</div>
+
+<div class="modal-overlay" id="modal-desabafo" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:580px;">
+    <div class="modal-title"><i class="ti ti-feather"></i> Novo desabafo</div>
+    <div class="form-group">
+      <label class="form-label">Título (opcional)</label>
+      <input type="text" class="form-input" id="desab-titulo" placeholder="Um nome pra esse momento...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">O que você quer dizer?</label>
+      <textarea class="form-textarea" id="desab-conteudo" style="min-height:200px"
+        placeholder="Pode falar tudo aqui." oninput="autoSaveDesabafo(this)"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-desabafo').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary btn-sm" onclick="salvarDesabafo()"><i class="ti ti-lock"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function abrirDesabafo() {
+  document.getElementById('modal-desabafo').classList.add('open');
+  loadDraftDesabafo(document.getElementById('desab-conteudo'));
+}
+async function salvarDesabafo() {
+  const titulo   = document.getElementById('desab-titulo').value.trim();
+  const conteudo = document.getElementById('desab-conteudo').value.trim();
+  if (!conteudo) { mostrarToast('Escreva algo antes de salvar.'); return; }
+  const body = new FormData();
+  body.append('titulo', titulo); body.append('conteudo', conteudo);
+  const resp = await fetch('/desabafos/novo', { method: 'POST', body });
+  if (resp.ok) { localStorage.removeItem('desabafo_draft'); mostrarToast('Salvo. 🖤'); setTimeout(()=>location.reload(),1200); }
+}
+</script>
+{% endblock %}

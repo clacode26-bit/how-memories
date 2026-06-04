@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Histórias — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+    <div>
+      <div class="hm-page-title">Suas histórias</div>
+      <div class="hm-page-sub">Escreva, salve e releia quando quiser</div>
+    </div>
+    <button class="btn btn-primary" onclick="document.getElementById('modal-historia').classList.add('open')">
+      <i class="ti ti-plus"></i> Nova história
+    </button>
+  </div>
+
+  {% if historias %}
+    {% for h in historias %}
+    <div class="story-card">
+      <div style="display:flex;justify-content:space-between;gap:12px;">
+        <div class="story-title">{{ h.titulo }}</div>
+        <button class="btn btn-danger btn-sm"
+          onclick="confirmarDelete('/historias/{{ h.id }}/deletar','Apagar esta história?')">
+          <i class="ti ti-trash"></i>
+        </button>
+      </div>
+      <div class="story-preview" style="-webkit-line-clamp:unset;overflow:visible;white-space:pre-wrap;">{{ h.conteudo }}</div>
+      <div class="story-meta">{{ h.criado_em.strftime('%d/%m/%Y às %H:%M') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <i class="ti ti-notebook"></i>
+      <p>Nenhuma história ainda. Clique em "Nova história" para começar.</p>
+    </div>
+  {% endif %}
+</div>
+
+<div class="modal-overlay" id="modal-historia" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:600px;">
+    <div class="modal-title"><i class="ti ti-notebook"></i> Nova história</div>
+    <div class="form-group">
+      <label class="form-label">Título</label>
+      <input type="text" class="form-input" id="hist-titulo" placeholder="Um título bonito...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">História</label>
+      <textarea class="form-textarea" id="hist-conteudo" style="min-height:220px" placeholder="Era uma vez..."></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-historia').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary btn-sm" onclick="salvarHistoria()"><i class="ti ti-check"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function salvarHistoria() {
+  const titulo   = document.getElementById('hist-titulo').value.trim();
+  const conteudo = document.getElementById('hist-conteudo').value.trim();
+  if (!titulo || !conteudo) { mostrarToast('Preencha título e história.'); return; }
+  const body = new FormData();
+  body.append('titulo', titulo); body.append('conteudo', conteudo);
+  const resp = await fetch('/historias/nova', { method: 'POST', body });
+  if (resp.ok) { mostrarToast('História salva! 💜'); setTimeout(()=>location.reload(), 1200); }
+}
+</script>
+{% endblock %}

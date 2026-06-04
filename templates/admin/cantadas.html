@@ -1,0 +1,39 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Cantadas — Admin{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:20px;color:var(--pink-bright);font-weight:300;">Cantadas</h2>
+
+<div class="admin-card">
+  <div class="admin-card-title"><i class="ti ti-plus"></i> Nova cantada</div>
+  <form method="POST" action="{{ url_for('admin.adicionar_cantada') }}">
+    <div class="form-group">
+      <textarea name="texto" class="form-textarea" placeholder="Escreva a cantada..." required style="min-height:80px;"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="ti ti-check"></i> Salvar</button>
+  </form>
+</div>
+
+<div class="admin-card" style="margin-top:16px;">
+  <div class="admin-card-title"><i class="ti ti-list"></i> Cadastradas ({{ cantadas|length }})</div>
+  {% if cantadas %}
+  <table class="admin-table">
+    <thead><tr><th>Texto</th><th>Data</th><th></th></tr></thead>
+    <tbody>
+      {% for c in cantadas %}
+      <tr>
+        <td style="font-style:italic;">{{ c.texto }}</td>
+        <td class="mono" style="font-size:.75rem;color:var(--pink-soft);">{{ c.criado_em.strftime('%d/%m/%Y') }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('admin.deletar_cantada', cid=c.id) }}" onsubmit="return confirm('Apagar?')">
+            <button type="submit" class="btn btn-danger btn-sm"><i class="ti ti-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted italic" style="font-size:.85rem;">Nenhuma cantada ainda.</p>
+  {% endif %}
+</div>
+{% endblock %}

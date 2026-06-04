@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Músicas — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+    <div>
+      <div class="hm-page-title">Nossas músicas</div>
+      <div class="hm-page-sub">Clique para abrir no Spotify</div>
+    </div>
+    <button class="btn btn-primary" onclick="document.getElementById('modal-musica').classList.add('open')">
+      <i class="ti ti-plus"></i> Adicionar música
+    </button>
+  </div>
+
+  {% if musicas %}
+    {% for m in musicas %}
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <a class="music-item" href="{{ m.spotify_url or '#' }}" target="_blank" rel="noopener" style="flex:1;">
+        <div class="music-icon"><i class="ti ti-brand-spotify"></i></div>
+        <div>
+          <div class="music-title">{{ m.titulo }}</div>
+          <div class="music-artist">{{ m.artista }}</div>
+        </div>
+        <i class="ti ti-external-link music-ext"></i>
+      </a>
+      <button class="btn btn-danger btn-sm"
+        onclick="confirmarDelete('/musicas/{{ m.id }}/deletar','Remover esta música?')">
+        <i class="ti ti-trash"></i>
+      </button>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <i class="ti ti-music"></i>
+      <p>Nenhuma música ainda. Adicione a primeira! 🎵</p>
+    </div>
+  {% endif %}
+</div>
+
+<div class="modal-overlay" id="modal-musica" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="modal-title"><i class="ti ti-music"></i> Adicionar música</div>
+    <div class="form-group">
+      <label class="form-label">Nome da música</label>
+      <input type="text" class="form-input" id="mus-titulo" placeholder="Ex: Perfect">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Artista</label>
+      <input type="text" class="form-input" id="mus-artista" placeholder="Ex: Ed Sheeran">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Link do Spotify (opcional)</label>
+      <input type="url" class="form-input" id="mus-url" placeholder="https://open.spotify.com/track/...">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-musica').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary btn-sm" onclick="salvarMusica()">
+        <i class="ti ti-check"></i> Salvar
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function salvarMusica() {
+  const titulo  = document.getElementById('mus-titulo').value.trim();
+  const artista = document.getElementById('mus-artista').value.trim();
+  const url     = document.getElementById('mus-url').value.trim();
+  if (!titulo) { mostrarToast('Informe o nome da música.'); return; }
+  const body = new FormData();
+  body.append('titulo', titulo);
+  body.append('artista', artista);
+  body.append('spotify_url', url);
+  const resp = await fetch('/musicas/adicionar', { method: 'POST', body });
+  if (resp.ok) { mostrarToast('Música adicionada! 🎵'); setTimeout(()=>location.reload(), 1200); }
+}
+</script>
+{% endblock %}

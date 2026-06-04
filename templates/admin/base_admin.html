@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin — How Memories{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<header class="admin-header">
+  <div class="admin-logo"><i class="ti ti-shield-lock"></i> How Memories · Admin</div>
+  <nav class="admin-nav-links">
+    <a href="{{ url_for('admin.dashboard') }}"    {% if request.endpoint=='admin.dashboard'    %}class="active"{% endif %}>Dashboard</a>
+    <a href="{{ url_for('admin.frases') }}"       {% if request.endpoint=='admin.frases'       %}class="active"{% endif %}>Frases</a>
+    <a href="{{ url_for('admin.piadas') }}"       {% if request.endpoint=='admin.piadas'       %}class="active"{% endif %}>Piadas</a>
+    <a href="{{ url_for('admin.cantadas') }}"     {% if request.endpoint=='admin.cantadas'     %}class="active"{% endif %}>Cantadas</a>
+    <a href="{{ url_for('admin.musicas') }}"      {% if request.endpoint=='admin.musicas'      %}class="active"{% endif %}>Músicas</a>
+    <a href="{{ url_for('admin.galeria') }}"      {% if request.endpoint=='admin.galeria'      %}class="active"{% endif %}>Galeria</a>
+    <a href="{{ url_for('admin.notificacoes') }}" {% if request.endpoint=='admin.notificacoes' %}class="active"{% endif %}>Notifs</a>
+    <a href="{{ url_for('main.index') }}" target="_blank">Ver site</a>
+    <a href="{{ url_for('auth.logout') }}" style="color:#e07080;border-color:#4a0a20;">Sair</a>
+  </nav>
+</header>
+<div class="admin-wrapper" style="padding-top:24px;">
+  {% block content %}{% endblock %}
+</div>
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

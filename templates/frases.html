@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Frases — How Memories{% endblock %}
+{% block content %}
+<div class="hm-page">
+  <div class="hm-page-title">Frases minhas</div>
+  <div class="hm-page-sub">Coisas que eu disse e quis guardar pra sempre</div>
+  {% if frases %}
+    {% for f in frases %}
+    <div class="quote-card">
+      <div class="quote-text">{{ f.texto }}</div>
+      <div class="quote-meta">— eu, pra você 🖤 &nbsp;·&nbsp; {{ f.criado_em.strftime('%d/%m/%Y') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><i class="ti ti-quote"></i><p>Em breve chegam mais palavras. 🖤</p></div>
+  {% endif %}
+</div>
+{% endblock %}

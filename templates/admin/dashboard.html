@@ -1,0 +1,49 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Dashboard — Admin{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:20px;color:var(--pink-bright);font-weight:300;">Dashboard</h2>
+
+{% if nao_lidas > 0 %}
+<div class="flash success" style="margin-bottom:20px;">
+  <i class="ti ti-bell" style="margin-right:6px;"></i>
+  Julia enviou <strong>{{ nao_lidas }}</strong> notificação(ões) não lida(s).
+  <a href="{{ url_for('admin.notificacoes') }}" style="margin-left:8px;color:#70d090;">Ver agora →</a>
+</div>
+{% endif %}
+
+<div class="admin-card">
+  <div class="admin-card-title"><i class="ti ti-send"></i> Testar notificação</div>
+  <div class="form-group">
+    <label class="form-label">Mensagem (opcional)</label>
+    <input type="text" class="form-input" id="adm-msg" placeholder="Deixe em branco para só testar o ping...">
+  </div>
+  <button class="btn btn-primary" onclick="testarNotif()">
+    <i class="ti ti-send"></i> Enviar teste
+  </button>
+</div>
+
+<div class="admin-card" style="margin-top:16px;">
+  <div class="admin-card-title"><i class="ti ti-layout-grid"></i> Atalhos rápidos</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;">
+    <a href="{{ url_for('admin.frases') }}"       class="mini-card"><i class="ti ti-quote"></i><div class="mc-title">Frases</div></a>
+    <a href="{{ url_for('admin.piadas') }}"       class="mini-card"><i class="ti ti-mood-smile"></i><div class="mc-title">Piadas</div></a>
+    <a href="{{ url_for('admin.cantadas') }}"     class="mini-card"><i class="ti ti-sparkles"></i><div class="mc-title">Cantadas</div></a>
+    <a href="{{ url_for('admin.musicas') }}"      class="mini-card"><i class="ti ti-music"></i><div class="mc-title">Músicas</div></a>
+    <a href="{{ url_for('admin.galeria') }}"      class="mini-card"><i class="ti ti-polaroid"></i><div class="mc-title">Galeria</div></a>
+    <a href="{{ url_for('admin.notificacoes') }}" class="mini-card"><i class="ti ti-bell"></i><div class="mc-title">Notifs</div></a>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function testarNotif() {
+  const msg = document.getElementById('adm-msg').value.trim() || null;
+  const body = new FormData();
+  if (msg) body.append('mensagem', msg);
+  const resp = await fetch('/admin/notificar', { method: 'POST', body });
+  const data = await resp.json();
+  mostrarToast(data.email || data.telegram ? 'Notificação enviada!' : 'Verifique as configs de e-mail/Telegram.');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: how-memories
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: how-memories-db
+          property: connectionString
+      - key: SMTP_PASS
+        sync: false
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+
+databases:
+  - name: how-memories-db
+    databaseName: how_memories
+    user: how_memories

@@ -1,0 +1,55 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Músicas — Admin{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:20px;color:var(--pink-bright);font-weight:300;">Músicas</h2>
+
+<div class="admin-card">
+  <div class="admin-card-title"><i class="ti ti-plus"></i> Nova música</div>
+  <form method="POST" action="{{ url_for('admin.adicionar_musica') }}">
+    <div class="form-group">
+      <label class="form-label">Título da música</label>
+      <input type="text" name="titulo" class="form-input" placeholder="Perfect" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Artista</label>
+      <input type="text" name="artista" class="form-input" placeholder="Ed Sheeran">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Link do Spotify</label>
+      <input type="url" name="spotify_url" class="form-input" placeholder="https://open.spotify.com/track/...">
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="ti ti-check"></i> Salvar</button>
+  </form>
+</div>
+
+<div class="admin-card" style="margin-top:16px;">
+  <div class="admin-card-title"><i class="ti ti-list"></i> Cadastradas ({{ musicas|length }})</div>
+  {% if musicas %}
+  <table class="admin-table">
+    <thead><tr><th>Título</th><th>Artista</th><th>Link</th><th></th></tr></thead>
+    <tbody>
+      {% for m in musicas %}
+      <tr>
+        <td>{{ m.titulo }}</td>
+        <td style="color:var(--pink-soft);">{{ m.artista }}</td>
+        <td>
+          {% if m.spotify_url %}
+          <a href="{{ m.spotify_url }}" target="_blank" style="color:var(--spotify);font-size:.8rem;">
+            <i class="ti ti-external-link"></i> abrir
+          </a>
+          {% else %}—{% endif %}
+        </td>
+        <td>
+          <form method="POST" action="{{ url_for('admin.deletar_musica', mid=m.id) }}" onsubmit="return confirm('Apagar?')">
+            <button type="submit" class="btn btn-danger btn-sm"><i class="ti ti-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="text-muted italic" style="font-size:.85rem;">Nenhuma música ainda.</p>
+  {% endif %}
+</div>
+{% endblock %}
